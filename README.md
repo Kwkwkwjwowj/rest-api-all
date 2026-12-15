@@ -56,10 +56,10 @@
 
 ### **Base URL**
 ```
-https://api.ownblox.biz.id
+https://api.ownblox.web.id
 ```
 
-<a href="https://api.ownblox.biz.id" target="_blank">
+<a href="https://api.ownblox.web.id" target="_blank">
   <img src="https://img.shields.io/badge/🌐_Access_API-667eea?style=for-the-badge&logoColor=white" alt="Access API" />
 </a>
 
