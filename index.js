@@ -7,7 +7,7 @@ const app = express();
 
 const limiter = rateLimit({
     windowMs: 60 * 1000,
-    max: 10,
+    max: 60,
     message: { error: "Terlalu banyak permintaan, coba lagi nanti." },
     keyGenerator: (req) => {
         return req.headers["x-forwarded-for"]?.split(",")[0] || req.ip;
@@ -17,6 +17,7 @@ const limiter = rateLimit({
 });
 
 app.use(cors());
+app.use(express.json());
 
 const routes = [
     "ytdl", "twitterdl", "igdl", "fbdl", "ttdl", "gitclone", "spotifydl", "aptoide",
@@ -51,5 +52,12 @@ app.use("/api/*", (req, res) => {
 app.use((req, res) => {
     res.status(404).sendFile(path.join(__dirname, "public", "404.html"));
 });
+
+if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log(`Server berjalan di http://localhost:${PORT}`);
+    });
+}
 
 module.exports = app;
