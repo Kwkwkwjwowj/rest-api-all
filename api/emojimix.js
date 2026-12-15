@@ -9,8 +9,12 @@ router.get('/', async (req, res) => {
         return res.status(400).send('emoji1 dan emoji2 harus diisi');
     }
 
+    if (!process.env.TENOR_API_KEY) {
+        return res.status(500).send('TENOR_API_KEY belum diatur di environment variable');
+    }
+
     try {
-        const apiUrl = `https://tenor.googleapis.com/v2/featured?key=AIzaSyAyimkuYQYF_FXVALexPuGQctUWRURdCYQ&contentfilter=high&media_filter=png_transparent&component=proactive&collection=emoji_kitchen_v5&q=${encodeURIComponent(emoji1)}_${encodeURIComponent(emoji2)}`;
+        const apiUrl = `https://tenor.googleapis.com/v2/featured?key=${process.env.TENOR_API_KEY}&contentfilter=high&media_filter=png_transparent&component=proactive&collection=emoji_kitchen_v5&q=${encodeURIComponent(emoji1)}_${encodeURIComponent(emoji2)}`;
         const { data } = await axios.get(apiUrl);
 
         if (!data.results || data.results.length === 0) {

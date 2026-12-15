@@ -2,9 +2,11 @@ const express = require('express');
 const router = express.Router();
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 
-const genAI = new GoogleGenerativeAI('AIzaSyDdfNNmvphdPdHSbIvpO5UkHdzBwx7NVm0');
+const apiKey = process.env.GEMINI_API_KEY;
+const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
 
 router.get('/', async (req, res) => {
+    if (!genAI) return res.status(500).json({ sukses: false, error: 'GEMINI_API_KEY belum diatur di environment variable' });
     try {
         const { text } = req.query;
 

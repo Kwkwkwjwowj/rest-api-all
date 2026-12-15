@@ -27,8 +27,11 @@ router.get('/', async (req, res) => {
 });
 
 async function getAccessToken() {
-  const client_id = 'acc6302297e040aeb6e4ac1fbdfd62c3';
-  const client_secret = '0e8439a1280a43aba9a5bc0a16f3f009';
+  if (!process.env.SPOTIFY_CLIENT_ID || !process.env.SPOTIFY_CLIENT_SECRET) {
+    throw new Error('SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET belum diatur di environment variable');
+  }
+  const client_id = process.env.SPOTIFY_CLIENT_ID;
+  const client_secret = process.env.SPOTIFY_CLIENT_SECRET;
   const basic = Buffer.from(`${client_id}:${client_secret}`).toString("base64");
 
   const response = await axios.post('https://accounts.spotify.com/api/token', 'grant_type=client_credentials', {

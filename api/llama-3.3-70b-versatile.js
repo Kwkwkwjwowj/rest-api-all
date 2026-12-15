@@ -2,7 +2,7 @@ const express = require('express');
 const axios = require('axios');
 
 const router = express.Router();
-const apiKey = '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';
+const apiKey = process.env.GROQ_API_KEY;
 const model = 'llama-3.3-70b-versatile';
 
 async function callGroq(content) {
@@ -27,6 +27,7 @@ async function callGroq(content) {
 }
 
 router.get('/', async (req, res) => {
+    if (!apiKey) return res.status(500).json({ status: 500, error: 'GROQ_API_KEY belum diatur di environment variable' });
     const { content } = req.query;
 
     if (!content) {
